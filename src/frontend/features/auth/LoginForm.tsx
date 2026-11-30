@@ -6,6 +6,7 @@ import { toast } from 'sonner'
 import { useLoginMutation } from '@/backend/hooks/useAuth'
 import { Button } from '@/frontend/components/ui/button'
 import { Input } from '@/frontend/components/ui/input'
+import { PasswordInput } from '@/frontend/components/PasswordInput'
 import { FormError } from '@/frontend/components/FormError'
 import { FormField, fieldA11y } from '@/frontend/components/FormField'
 
@@ -58,8 +59,7 @@ export function LoginForm() {
           <Input {...register('username')} {...fieldA11y('username', errors.username?.message)} autoComplete="username" />
         </FormField>
         <FormField id="password" label="Password" error={errors.password?.message}>
-          <Input
-            type="password"
+          <PasswordInput
             {...register('password')}
             {...fieldA11y('password', errors.password?.message)}
             autoComplete="current-password"
