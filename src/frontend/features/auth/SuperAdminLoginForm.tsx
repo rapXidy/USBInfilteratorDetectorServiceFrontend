@@ -7,6 +7,7 @@ import { useSuperAdminLoginMutation } from '@/backend/hooks/useAuth'
 import { Button } from '@/frontend/components/ui/button'
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/frontend/components/ui/card'
 import { Input } from '@/frontend/components/ui/input'
+import { PasswordInput } from '@/frontend/components/PasswordInput'
 import { FormError } from '@/frontend/components/FormError'
 import { FormField, fieldA11y } from '@/frontend/components/FormField'
 
@@ -48,8 +49,7 @@ export function SuperAdminLoginForm() {
             <Input {...register('username')} {...fieldA11y('sa-username', errors.username?.message)} autoComplete="username" />
           </FormField>
           <FormField id="sa-password" label="Password" error={errors.password?.message}>
-            <Input
-              type="password"
+            <PasswordInput
               {...register('password')}
               {...fieldA11y('sa-password', errors.password?.message)}
               autoComplete="current-password"
